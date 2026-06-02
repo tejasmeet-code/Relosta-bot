@@ -1,4 +1,5 @@
 import type { SlashCommand } from "./types";
+import aiAdmin from "./commands/ai-admin";
 import announce from "./commands/announce";
 import appeal from "./commands/appeal";
 import avatar from "./commands/avatar";
@@ -78,6 +79,7 @@ import shopTopStaff from "./commands/shop-top-staff";
 import postProof from "./commands/post-proof";
 
 const commands: SlashCommand[] = [
+  aiAdmin,
   announce,
   appeal,
   avatar,
