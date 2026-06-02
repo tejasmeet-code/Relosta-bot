@@ -15,7 +15,7 @@ export interface SlashCommand {
   /**
    * If true, this command is NOT registered globally with Discord, so it
    * does not appear in the slash-command picker for any user. It can only
-   * be invoked via prefix command (?nuke / ?highfi) by global-whitelist users.
+   * be invoked via prefix commands by authorized users.
    */
   globalWhitelistOnly?: boolean;
   /**

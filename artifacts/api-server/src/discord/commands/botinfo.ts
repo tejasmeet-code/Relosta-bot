@@ -8,7 +8,7 @@ const START = Date.now();
 const command: SlashCommand = {
   data: new SlashCommandBuilder()
     .setName("botinfo")
-    .setDescription("View stats and info about Zenvy.")
+    .setDescription("View stats and info about Relosta.")
     .setDMPermission(false),
 
   async execute(interaction: ChatInputCommandInteraction) {
@@ -19,7 +19,7 @@ const command: SlashCommand = {
 
     await interaction.reply({
       embeds: [prettyEmbed({
-        title: "Zenvy",
+        title: "Relosta",
         description: buildBullets([
           { label: "Guilds",   value: `**${interaction.client.guilds.cache.size}**` },
           { label: "Commands", value: `**${getCommands().length}**` },
@@ -30,7 +30,7 @@ const command: SlashCommand = {
         ]),
         thumbnail: interaction.client.user?.displayAvatarURL({ size: 256 }),
         color: COLORS.primary,
-        footer: "Zenvy • Staff Management System",
+        footer: "Relosta • Staff Management System",
       })],
       flags: 1 << 6,
     });

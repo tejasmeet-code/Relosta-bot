@@ -104,7 +104,6 @@ async function purgeGuildData(guildId: string): Promise<void> {
     purgeKeyedFile(dataFile("notes.json"), guildId),
     purgeWhitelist(guildId),
     purgeSetFile(dataFile("verified-servers.json"), "verified", guildId),
-    purgeSetFile(dataFile("nuke-anti-whitelist.json"), "protected", guildId),
   ]);
 }
 
@@ -192,7 +191,7 @@ async function purgeWhitelist(guildId: string): Promise<void> {
 /**
  * Remove a guild ID from an array-backed Set field in a JSON file.
  * Used for `verified-servers.json` → `verified` and
- * `nuke-anti-whitelist.json` → `protected`.
+ * `verified-servers.json` → `verified`.
  */
 async function purgeSetFile(filePath: string, field: string, guildId: string): Promise<void> {
   try {

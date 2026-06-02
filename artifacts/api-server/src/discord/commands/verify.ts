@@ -102,7 +102,7 @@ const command: SlashCommand = {
         embeds: [prettyEmbed({
           title: `${CE.warning.str} Server Not Verified`,
           description:
-            "This server hasn't been verified yet. Authorize the bot using the link below, then ask the owner to run `/verify-owner-commands`.",
+            "This server hasn't been verified yet. Authorize the bot using the link below, then contact your server administrator.",
           color: COLORS.warning,
         })],
         components: [row],
@@ -213,7 +213,7 @@ export async function handleVerifyPromptButton(interaction: ButtonInteraction) {
       embeds: [prettyEmbed({
         title: `${CE.warning.str} Server Not Verified`,
         description:
-          "This server hasn't been verified yet. Authorize the bot using the link below, then ask the owner to run `/verify-owner-commands`.",
+          "This server hasn't been verified yet. Authorize the bot using the link below, then contact your server administrator.",
         color: COLORS.warning,
       })],
       components: [row],

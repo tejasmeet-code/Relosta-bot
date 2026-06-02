@@ -83,7 +83,7 @@ export async function sendPunishmentDM(
     description: `${emoji}\n\n${buildBullets(bulletItems)}${appealNote}`,
     thumbnail:   target.displayAvatarURL({ size: 256 }),
     color,
-    footer: opts.caseNumber ? `Case #${opts.caseNumber} • Zenvy` : "Zenvy",
+    footer: opts.caseNumber ? `Case #${opts.caseNumber} • Relosta` : "Relosta",
   });
 
   const row = new ActionRowBuilder<ButtonBuilder>();

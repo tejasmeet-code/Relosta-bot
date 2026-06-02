@@ -392,7 +392,7 @@ export async function restoreBackup(guild: Guild, backup: ServerBackup): Promise
         hoist: br.hoist,
         mentionable: br.mentionable,
         permissions: BigInt(br.permissions),
-        reason: `Zenvy restore from backup #${backup.id}`,
+        reason: `Relosta restore from backup #${backup.id}`,
       });
       roleMap.set(br.name, created.id);
       rolesCreated++;
@@ -412,7 +412,7 @@ export async function restoreBackup(guild: Guild, backup: ServerBackup): Promise
       continue;
     }
     try {
-      const created = await guild.channels.create({ name: bc.name, type: ChannelType.GuildCategory, position: bc.position, reason: `Zenvy restore from backup #${backup.id}` });
+      const created = await guild.channels.create({ name: bc.name, type: ChannelType.GuildCategory, position: bc.position, reason: `Relosta restore from backup #${backup.id}` });
       categoryMap.set(bc.name, created.id);
       channelsCreated++;
     } catch (err) {
@@ -427,11 +427,11 @@ export async function restoreBackup(guild: Guild, backup: ServerBackup): Promise
     try {
       let createdChannel;
       if (bc.type === ChannelType.GuildText || bc.type === ChannelType.GuildAnnouncement) {
-        createdChannel = await guild.channels.create({ name: bc.name, type: bc.type as ChannelType.GuildText | ChannelType.GuildAnnouncement, parent: parentId, position: bc.position, topic: bc.topic, nsfw: bc.nsfw, rateLimitPerUser: bc.rateLimitPerUser, permissionOverwrites: permOverwrites, reason: `Zenvy restore from backup #${backup.id}` });
+        createdChannel = await guild.channels.create({ name: bc.name, type: bc.type as ChannelType.GuildText | ChannelType.GuildAnnouncement, parent: parentId, position: bc.position, topic: bc.topic, nsfw: bc.nsfw, rateLimitPerUser: bc.rateLimitPerUser, permissionOverwrites: permOverwrites, reason: `Relosta restore from backup #${backup.id}` });
       } else if (bc.type === ChannelType.GuildVoice || bc.type === ChannelType.GuildStageVoice) {
-        createdChannel = await guild.channels.create({ name: bc.name, type: bc.type as ChannelType.GuildVoice | ChannelType.GuildStageVoice, parent: parentId, position: bc.position, permissionOverwrites: permOverwrites, reason: `Zenvy restore from backup #${backup.id}` });
+        createdChannel = await guild.channels.create({ name: bc.name, type: bc.type as ChannelType.GuildVoice | ChannelType.GuildStageVoice, parent: parentId, position: bc.position, permissionOverwrites: permOverwrites, reason: `Relosta restore from backup #${backup.id}` });
       } else if (bc.type === ChannelType.GuildForum) {
-        createdChannel = await guild.channels.create({ name: bc.name, type: ChannelType.GuildForum, parent: parentId, position: bc.position, permissionOverwrites: permOverwrites, reason: `Zenvy restore from backup #${backup.id}` });
+        createdChannel = await guild.channels.create({ name: bc.name, type: ChannelType.GuildForum, parent: parentId, position: bc.position, permissionOverwrites: permOverwrites, reason: `Relosta restore from backup #${backup.id}` });
       }
       channelsCreated++;
 
@@ -466,7 +466,7 @@ export async function restoreBackup(guild: Guild, backup: ServerBackup): Promise
       const liveRoleId = roleName ? roleMap.get(roleName) : null;
       if (!liveRoleId) continue;
       if (!member.roles.cache.has(liveRoleId)) {
-        await member.roles.add(liveRoleId, `Zenvy restore from backup #${backup.id}`).catch(() => {});
+        await member.roles.add(liveRoleId, `Relosta restore from backup #${backup.id}`).catch(() => {});
         memberRolesRestored++;
       }
     }

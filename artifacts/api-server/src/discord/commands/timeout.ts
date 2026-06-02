@@ -100,7 +100,7 @@ const command: SlashCommand = {
             ])}`,
             thumbnail: target.displayAvatarURL({ size: 256 }),
             color: COLORS.warning,
-            footer: "Zenvy",
+            footer: "Relosta",
           })],
         }).catch(() => {});
       }

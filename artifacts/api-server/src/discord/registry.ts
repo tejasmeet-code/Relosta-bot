@@ -5,20 +5,16 @@ import avatar from "./commands/avatar";
 import banRequest from "./commands/ban-request";
 import ban from "./commands/ban";
 import blacklist from "./commands/blacklist";
-import botAdmin from "./commands/bot-admin";
 import botinfo from "./commands/botinfo";
 import caseCommand from "./commands/case";
 import choice from "./commands/choice";
 import coinflip from "./commands/coinflip";
 import config from "./commands/config";
-import connectServers from "./commands/connect-servers";
 import demote from "./commands/demote";
 import dm from "./commands/dm";
 import editCase from "./commands/edit-case";
 import eightball from "./commands/eightball";
-import globalBackup from "./commands/global-backup";
 import help from "./commands/help";
-import highfi from "./commands/highfi";
 import infractions from "./commands/infractions";
 import jail from "./commands/jail";
 import kick from "./commands/kick";
@@ -29,8 +25,6 @@ import modstats from "./commands/modstats";
 import mute from "./commands/mute";
 import nickname from "./commands/nickname";
 import note from "./commands/note";
-import nukeAntiWhitelist from "./commands/nuke-anti-whitelist";
-import nuke from "./commands/nuke";
 import ping from "./commands/ping";
 import partnership from "./commands/partnership";
 import partnershipScore from "./commands/partnership-score";
@@ -47,7 +41,6 @@ import roleremove from "./commands/roleremove";
 import roll from "./commands/roll";
 import say from "./commands/say";
 import serverBackup from "./commands/server-backup";
-import servercount from "./commands/servercount";
 import serverinfo from "./commands/serverinfo";
 import setavatar from "./commands/setavatar";
 import slowmode from "./commands/slowmode";
@@ -60,7 +53,6 @@ import staffRoles from "./commands/staff-roles";
 import staffUpdateReport from "./commands/staff-update-report";
 import timeout from "./commands/timeout";
 import unban from "./commands/unban";
-import unbanAll from "./commands/unban-all";
 import unjail from "./commands/unjail";
 import unlock from "./commands/unlock";
 import unmute from "./commands/unmute";
@@ -71,13 +63,9 @@ import vcdeafen from "./commands/vcdeafen";
 import vckick from "./commands/vckick";
 import vcmove from "./commands/vcmove";
 import vcmute from "./commands/vcmute";
-import verifyOwner from "./commands/verify-owner";
-import verifyOwnerCommands from "./commands/verify-owner-commands";
 import verify from "./commands/verify";
 import verifyConfig from "./commands/verify-config";
 import warn from "./commands/warn";
-import whitelistGlobal from "./commands/whitelist-global";
-import whitelistAll from "./commands/whitelistAll";
 import whitelist from "./commands/whitelist";
 import closeTicket from "./commands/close-ticket";
 import unclaim from "./commands/unclaim";
@@ -96,20 +84,16 @@ const commands: SlashCommand[] = [
   banRequest,
   ban,
   blacklist,
-  botAdmin,
   botinfo,
   caseCommand,
   choice,
   coinflip,
   config,
-  connectServers,
   demote,
   dm,
   editCase,
   eightball,
-  globalBackup,
   help,
-  highfi,
   infractions,
   jail,
   kick,
@@ -120,8 +104,6 @@ const commands: SlashCommand[] = [
   mute,
   nickname,
   note,
-  nukeAntiWhitelist,
-  nuke,
   ping,
   partnership,
   partnershipScore,
@@ -138,7 +120,6 @@ const commands: SlashCommand[] = [
   roll,
   say,
   serverBackup,
-  servercount,
   serverinfo,
   setavatar,
   slowmode,
@@ -151,7 +132,6 @@ const commands: SlashCommand[] = [
   staffUpdateReport,
   timeout,
   unban,
-  unbanAll,
   unjail,
   unlock,
   unmute,
@@ -162,13 +142,9 @@ const commands: SlashCommand[] = [
   vckick,
   vcmove,
   vcmute,
-  verifyOwner,
-  verifyOwnerCommands,
   verify,
   verifyConfig,
   warn,
-  whitelistGlobal,
-  whitelistAll,
   whitelist,
   closeTicket,
   unclaim,

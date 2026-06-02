@@ -156,7 +156,7 @@ export async function autoEndLOAById(guildId: string, id: string): Promise<LOARe
   if (!req) return null;
   req.status = "ended";
   req.endedAt = Date.now();
-  req.reviewedBy = "Zenvy (auto-expired)";
+  req.reviewedBy = "Relosta (auto-expired)";
   req.reviewedAt = Date.now();
   await save(store);
   return req;

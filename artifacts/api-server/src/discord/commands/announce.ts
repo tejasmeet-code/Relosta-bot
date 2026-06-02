@@ -135,7 +135,7 @@ const command: SlashCommand = {
             title,
             description: message,
             color,
-            footer: `Announced by ${interaction.user.tag} • Zenvy`,
+            footer: `Announced by ${interaction.user.tag} • Relosta`,
           })],
         });
       } catch {
@@ -150,7 +150,7 @@ const command: SlashCommand = {
           { label: "Title",   value: title },
         ])}`,
         color: COLORS.success,
-        footer: "Zenvy",
+        footer: "Relosta",
       })] });
       return;
     }
@@ -227,7 +227,7 @@ const command: SlashCommand = {
           { label: "ID",       value: `\`${entry.id}\`` },
         ])}`,
         color: COLORS.info,
-        footer: "Use /announce cancel to remove it • Zenvy",
+        footer: "Use /announce cancel to remove it • Relosta",
       })] });
       return;
     }
@@ -252,7 +252,7 @@ const command: SlashCommand = {
         title: `Scheduled Announcements — ${all.length}`,
         description: lines.join("\n\n"),
         color: COLORS.info,
-        footer: "Use /announce cancel <id> to remove one • Zenvy",
+        footer: "Use /announce cancel <id> to remove one • Relosta",
       })] });
       return;
     }
@@ -272,7 +272,7 @@ const command: SlashCommand = {
         title: "Announcement cancelled",
         description: `${CE.success.str} Scheduled announcement \`${id}\` has been removed.`,
         color: COLORS.success,
-        footer: "Zenvy",
+        footer: "Relosta",
       })] });
     }
   },

@@ -107,7 +107,7 @@ const command: SlashCommand = {
             ])}`,
             thumbnail: target.displayAvatarURL({ size: 256 }),
             color: COLORS.danger,
-            footer: caseNumber ? `Case #${caseNumber} • Zenvy` : "Zenvy",
+            footer: caseNumber ? `Case #${caseNumber} • Relosta` : "Relosta",
           })],
         }).catch(() => {});
       }

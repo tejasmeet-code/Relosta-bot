@@ -191,14 +191,12 @@ export interface GuildConfig {
   /**
    * When true, any server member may use all whitelisted commands without
    * being individually added to a per-command or guild-all whitelist.
-   * Set by `/verify-owner-commands`. Does not require a verified role or
-   * the verify module to be enabled.
+   * Does not require a verified role or the verify module to be enabled.
    */
   commandsUnlocked?: boolean;
 
   /**
    * Custom command prefix for this guild. Used for the `{prefix}n` DM command.
-   * `bp?nuke` and `bp?highfi` are always `bp?` regardless of this setting.
    * Default: `b?`
    */
   guildPrefix?: string;

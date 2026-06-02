@@ -103,8 +103,8 @@ export async function startDiscordBot(): Promise<void> {
       const configCmd = cmds.find((c) => c.name === "config");
       if (configCmd) configMention = `</config:${configCmd.id}>`;
     } catch {}
-    const serverMsg = `🎉 Thank you for adding **Zenvy** to your server. To get started run ${configMention}!\n◽ Guild \`#${guildNum}\``;
-    const dmMsg = `🎉 Thank you for adding **Zenvy** to **${guild.name}**! To get started, run ${configMention} in your server.\n◽ Guild \`#${guildNum}\``;
+    const serverMsg = `🎉 Thank you for adding **Relosta** to your server. To get started run ${configMention}!\n◽ Guild \`#${guildNum}\``;
+    const dmMsg = `🎉 Thank you for adding **Relosta** to **${guild.name}**! To get started, run ${configMention} in your server.\n◽ Guild \`#${guildNum}\``;
     const fetchedChannels = await guild.channels.fetch().catch(() => null);
     const me = guild.members.me ?? await guild.members.fetchMe().catch(() => null);
     let sendTarget: GuildTextBasedChannel | null = guild.systemChannel;

@@ -38,7 +38,7 @@ async function tick(client: Client): Promise<void> {
           title: entry.title,
           description: entry.message,
           color: entry.color,
-          footer: `Scheduled by ${entry.createdByTag} • Zenvy`,
+          footer: `Scheduled by ${entry.createdByTag} • Relosta`,
         })],
       });
 
