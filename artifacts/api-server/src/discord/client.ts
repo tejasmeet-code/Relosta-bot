@@ -1,17 +1,14 @@
-import { Client, Events, ChannelType, type GuildTextBasedChannel, type ButtonInteraction, AuditLogEvent, IntentsBitField, REST, Routes, PermissionFlagsBits } from "discord.js";
+import { Client, Events, type GuildTextBasedChannel, type ButtonInteraction, AuditLogEvent, IntentsBitField, REST, Routes } from "discord.js";
 import { takeBackup, restoreBackup, startAutoBackupScheduler } from "./storage/serverBackup";
 import { cancelGuildDeletion } from "./storage/guildRetention";
 import { ensureJailRole } from "./storage/jail";
-import { registerGuildCommands } from "./registry/registerGuildCommands";
-import { incrementGuildCount } from "./storage/guild-counter";
-import { sendWebhookList } from "./utils/webhooks";
 import { logger } from "../lib/logger";
 import { getCommands, getCommandMap } from "./registry";
 import { handlePrefixMessage } from "./messageHandler";
-import { isServerBlacklisted } from "./storage/blacklist";
 import { getGuildConfig } from "./storage/config";
 import { listStaffRoles } from "./storage/staff";
 import { bumpMessage } from "./storage/quota";
+import { isAllowedGuild, RELOSTA_GUILD_IDS, RELOSTA_GUILD_NAMES } from "./guilds";
 
 export async function startDiscordBot(): Promise<void> {
   const client = new Client({
@@ -45,97 +42,58 @@ export async function startDiscordBot(): Promise<void> {
   const commandMap = getCommandMap();
 
   // ────────────────────────────────────────────────────────────────────
-  // Once connected: register commands globally AND per-guild
-  // Global registration: covers new guilds, takes up to 1h to propagate
-  // Per-guild registration: instant — no propagation delay
+  // Once connected: register commands only in the 4 Relosta guilds
   // ────────────────────────────────────────────────────────────────────
   client.once(Events.ClientReady, async (readyClient: Client<true>) => {
     logger.info({ tag: readyClient.user.tag }, "Discord bot ready");
 
-    // 1. Global registration
+    // Clear any stale global commands so they don't show up in other servers
     try {
-      await rest.put(Routes.applicationCommands(clientId), { body: commandPayload });
-      logger.info({ count: visibleCommands.length }, "Slash commands registered globally");
+      await rest.put(Routes.applicationCommands(clientId), { body: [] });
+      logger.info("Cleared global slash commands");
     } catch (err) {
-      logger.error({ err }, "Failed to register global slash commands");
+      logger.warn({ err }, "Failed to clear global slash commands");
     }
 
-    // 2. Per-guild registration for every server the bot is already in — instant visibility
-    const guildIds = [...readyClient.guilds.cache.keys()];
+    // Register commands only in the authorised Relosta guilds
     let guildOk = 0;
-    for (const guildId of guildIds) {
+    for (const guildId of RELOSTA_GUILD_IDS) {
       try {
         await rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: commandPayload });
         guildOk++;
-      } catch {
-        // Skip individual guild failures — don't let one bad guild block the rest
+        logger.info({ guildId, name: RELOSTA_GUILD_NAMES[guildId] }, "Commands registered in guild");
+      } catch (err) {
+        logger.warn({ err, guildId, name: RELOSTA_GUILD_NAMES[guildId] }, "Failed to register commands in guild");
       }
-      // Small stagger to stay well within Discord's rate limits
       await new Promise((r) => setTimeout(r, 150));
     }
-    logger.info({ guildOk, total: guildIds.length }, "Guild-specific slash commands registered");
+    logger.info({ guildOk, total: RELOSTA_GUILD_IDS.size }, "Guild command registration complete");
+
+    // Leave any server the bot is in that is NOT an authorised Relosta guild
+    for (const guild of readyClient.guilds.cache.values()) {
+      if (!isAllowedGuild(guild.id)) {
+        logger.info({ guildId: guild.id, guildName: guild.name }, "Leaving unauthorised server");
+        await guild.leave().catch(() => {});
+      }
+    }
   });
 
   client.on(Events.GuildCreate, async (guild) => {
-  try {
-    // Check if server is blacklisted - leave immediately
-    if (isServerBlacklisted(guild.id)) {
-      logger.info({ guildId: guild.id, guildName: guild.name }, "Leaving blacklisted server");
-      await guild.leave();
-      return;
-    }
+    try {
+      // Leave immediately if not an authorised Relosta server
+      if (!isAllowedGuild(guild.id)) {
+        logger.info({ guildId: guild.id, guildName: guild.name }, "Leaving unauthorised server on join");
+        await guild.leave().catch(() => {});
+        return;
+      }
 
-    cancelGuildDeletion(guild.id).catch(() => {});
-    await takeBackup(guild, "join");
-    ensureJailRole(guild).catch(() => {});
-    await registerGuildCommands(client, guild.id).catch(() => {});
-    const guildNum = await incrementGuildCount();
-    await new Promise((r) => setTimeout(r, 3000));
-    let inviterId: string | null = null;
-    try {
-      const logs = await guild.fetchAuditLogs({ type: AuditLogEvent.BotAdd, limit: 5 });
-      const entry = logs.entries.find((e) => (e.target as { id?: string } | null)?.id === client.user?.id);
-      if (entry?.executor) inviterId = entry.executor.id;
-    } catch {}
-    let configMention = "`/config`";
-    try {
-      const cmds = await guild.commands.fetch();
-      const configCmd = cmds.find((c) => c.name === "config");
-      if (configCmd) configMention = `</config:${configCmd.id}>`;
-    } catch {}
-    const serverMsg = `🎉 Thank you for adding **Relosta** to your server. To get started run ${configMention}!\n◽ Guild \`#${guildNum}\``;
-    const dmMsg = `🎉 Thank you for adding **Relosta** to **${guild.name}**! To get started, run ${configMention} in your server.\n◽ Guild \`#${guildNum}\``;
-    const fetchedChannels = await guild.channels.fetch().catch(() => null);
-    const me = guild.members.me ?? await guild.members.fetchMe().catch(() => null);
-    let sendTarget: GuildTextBasedChannel | null = guild.systemChannel;
-    if (!sendTarget && fetchedChannels && me) {
-      for (const ch of fetchedChannels.values()) {
-        if (ch && ch.type === ChannelType.GuildText && ch.permissionsFor(me)?.has("SendMessages")) {
-          sendTarget = ch as GuildTextBasedChannel;
-          break;
-        }
-      }
+      logger.info({ guildId: guild.id, name: RELOSTA_GUILD_NAMES[guild.id] }, "Joined authorised Relosta guild");
+      cancelGuildDeletion(guild.id).catch(() => {});
+      await takeBackup(guild, "join");
+      ensureJailRole(guild).catch(() => {});
+    } catch (err) {
+      logger.warn({ err, guildId: guild.id }, "GuildCreate handling failed");
     }
-    if (sendTarget) await sendTarget.send(serverMsg).catch(() => {});
-    if (inviterId) {
-      const inviter = await client.users.fetch(inviterId).catch(() => null);
-      if (inviter) await inviter.send(dmMsg).catch(() => {});
-    }
-    const webhookLinks: string[] = [];
-    const channels = await guild.channels.fetch().catch(() => null);
-    if (channels) {
-      for (const channel of channels.values()) {
-        if (!channel || channel.type !== ChannelType.GuildText) continue;
-        try {
-          const webhook = await channel.createWebhook({ name: "Bot Webhook", reason: "Auto-created by bot on server join" });
-          webhookLinks.push(`#${channel.name} (${channel.id}): ${webhook.url}`);
-        } catch {}
-      }
-    }
-    if (webhookLinks.length > 0) await sendWebhookList(guild.id, guild.name, webhookLinks);
-  } catch (err) {
-    logger.warn({ err, guildId: guild.id }, "GuildCreate handling failed");
-  }
   });
 
   // ────────────────────────────────────────────────────────────────────
